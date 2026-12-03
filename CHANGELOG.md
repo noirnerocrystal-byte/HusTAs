@@ -1,5 +1,22 @@
 # Changelog
 
+## v0.1.0-preview.3
+
+Third Windows x64 preview / beta iteration.
+
+Highlights:
+- added an optional 3D room interface while retaining the traditional interface fallback;
+- added chat attachments and expanded visual-context handling;
+- expanded Developer-authorized Workspace scanning, analysis, and bounded text-file collaboration;
+- added optional search routing configured by the Developer;
+- added an optional private-network Remote path with stricter Remote capability limits than Local/LAN Developer access;
+- strengthened Local/LAN/Remote provenance and permission separation;
+- strengthened Workspace credential-file filtering and cross-capability data boundaries;
+- added bounded diagnostic-support export and stronger runtime recovery/diagnostic handling;
+- improved interrupted-generation recovery, tool-loop finalization, and model-output diagnostics;
+- added provider-scoped ordinary-user budgets and further resource/usage controls;
+- continued mobile, conversation-continuity, multi-agent context, and Workspace reliability improvements.
+
 ## v0.1.0-preview.2
 
 Second Windows preview / beta iteration.
