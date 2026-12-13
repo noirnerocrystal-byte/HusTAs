@@ -1,39 +1,41 @@
 # Changelog
 
+## v0.1.0
+
+First official Windows x64 release of the 0.1 series.
+
+Highlights:
+- expanded the 3D spatial villa and added three outdoor excursion modes (forest walk, riverside ride, and lakeside scenic rest) with synchronized day/night, weather, aurora, fireworks, architectural walnut furniture and collectibles, 19 seasonal/festival themes, and ambient life/chat interactions;
+- added an automatic edge-docked desktop companion mode and lightweight shared-view annotations during Shared Activity;
+- expanded Developer-authorized Workspaces with authorized Skills, structured task confirmation and review workflows, reversible file changes, and a built-in read-only Markdown document reader;
+- added centralized cross-account device management, multi-device presence indicators, and optional Passkey registration, sign-in, and unlock with password fallback;
+- added local backup and restore tools and expanded usage/cost tracking with configurable rates and quotas;
+- improved character-card persona import, mobile single-finger look-around, and multi-agent conversation continuity.
+
 ## v0.1.0-preview.3
 
 Third Windows x64 preview / beta iteration.
 
 Highlights:
-- added an optional 3D room interface while retaining the traditional interface fallback;
-- added chat attachments and expanded visual-context handling;
-- expanded Developer-authorized Workspace scanning, analysis, and bounded text-file collaboration;
+- added an initial optional 3D room interface while retaining the traditional interface fallback;
+- added conversation-scoped chat attachments and expanded visual-context routing;
+- expanded Developer-authorized Workspace directory browsing, project analysis, and bounded text-file collaboration;
 - added optional search routing configured by the Developer;
-- added an optional private-network Remote path with stricter Remote capability limits than Local/LAN Developer access;
-- strengthened Local/LAN/Remote provenance and permission separation;
-- strengthened Workspace credential-file filtering and cross-capability data boundaries;
-- added bounded diagnostic-support export and stronger runtime recovery/diagnostic handling;
-- improved interrupted-generation recovery, tool-loop finalization, and model-output diagnostics;
-- added provider-scoped ordinary-user budgets and further resource/usage controls;
-- continued mobile, conversation-continuity, multi-agent context, and Workspace reliability improvements.
+- added an optional private-network Remote access path with stricter capability limits than Local/LAN Developer access;
+- added sanitized diagnostic-support export and improved response recovery;
+- added participant quota controls and continued mobile and multi-agent continuity improvements.
 
 ## v0.1.0-preview.2
 
 Second Windows preview / beta iteration.
 
 Highlights:
-- added Developer-managed workspaces built on the existing group-chat implementation;
-- added per-workspace restricted local-directory access;
-- added workspace file-tree context with on-demand file reading inside the authorized root;
-- retained mentions, replies, participant handling, and shared-screen activity inside workspace group conversations;
-- strengthened Developer / ordinary-user permission separation;
-- ordinary users can participate in groups they are invited to but cannot create, delete, or manage groups or workspaces;
-- workspace group usage is included in token accounting and reported separately from ordinary group-chat usage;
-- improved compatibility for imported personas whose model provider has not yet been configured;
-- fixed conversation-access compatibility for existing data;
-- improved mention display so internal IDs are resolved to current display names;
-- improved mobile alignment for the current user's own messages;
-- continued security hardening around workspace path isolation and cross-workspace access.
+- added Developer-managed Workspaces for bounded local-directory collaboration;
+- added Workspace directory browsing and on-demand file reading inside the authorized root;
+- retained mentions, replies, participant handling, and Shared Activity inside Workspace conversations;
+- separated Developer administration from ordinary-user participation;
+- included Workspace usage in usage accounting;
+- improved persona import compatibility, mention display, and mobile message alignment.
 
 ## v0.1.0-preview.1
 

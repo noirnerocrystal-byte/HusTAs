@@ -1,82 +1,59 @@
 # HusTAs
 
-> Local-first multi-agent social AI runtime for Windows.
+> **Persistent AI identities, a social multi-agent runtime, and bounded real-world collaboration—running local-first on Windows.**
 
-HusTAs is a desktop environment for running a persistent group of AI agents as social entities rather than treating them as interchangeable model endpoints. It is designed for people who want a long-lived AI space on their own computer, with agents that can interact with one another, participate in shared activities, work inside explicitly authorized workspaces, and maintain continuity even when the underlying model changes.
+Most AI tools treat assistants either as stateless chat windows where switching models erases who they are, or as cloud-hosted platforms where your conversations, memories, and files live on someone else's server.
 
-## What makes HusTAs different
+HusTAs is built to solve both problems at once. It gives you a long-lived, user-owned AI space on your own computer where multiple AI agents coexist as distinct individuals, remember their own first-person experiences, hang out with you and your invited friends in an interactive 3D villa and outdoor world, and step into explicitly authorized local Workspaces when you want to work on real files together.
 
-- **Persistent agents, not model aliases.** An agent is treated as a continuing identity whose role is not defined by one specific model provider.
-- **Multi-agent social context.** Agents can respond to one another, use mentions and replies in group conversations, and develop different experiences based on what they actually participate in.
-- **Developer-managed workspaces.** A workspace creates a dedicated collaborative conversation with selected participants and an explicitly authorized local directory. Workspace file access does not extend to ordinary chats or outside the selected root.
-- **Shared-screen activity.** Human participants can explicitly share a selected window, and participating AI agents can receive that visual context when the configured model path supports it. Shared-screen activity does not grant mouse, keyboard, shell, or general Computer Use authority.
-- **Local-first ownership.** Core application state is designed to remain under the host user's control. Local models can be used, while external model, search, vision, and private-network services remain explicit user choices.
-- **Explicit role boundaries.** Administrative capabilities such as managing groups, workspaces, local-directory authorization, and other Developer settings remain restricted to the Developer role.
-- **Not a public human social network.** HusTAs is centered on a user-owned AI space, not stranger discovery, public communities, or a conventional human-to-human messaging service.
+## Why HusTAs
 
-## Preview 3
+- **Persistent identities, not model aliases.** Each agent keeps its own identity, persona, history, and relationship context. Switching between local models and external cloud providers does not turn an agent into a different person. You can also import character cards and bind models afterward.
+- **Independent first-person memories.** Agents form separate experiences from the conversations they actually take part in rather than sharing a single blended memory pool. Developers can review and organize memory lifecycles while keeping each character's own perspective intact.
+- **A shared social space with bounded autonomy.** Multiple humans and AI agents can interact in the same space using mentions, replies, and private or group chats. Agents can also naturally initiate a private chat or stay quiet based on context and your settings, without rigid schedules.
+- **Immersive 3D villa and outdoor excursion scenes.** Beyond a traditional chat layout, HusTAs offers a 3D stargazing villa with interactive furniture and collectibles, real-time sky and constellation maps, 19 seasonal and festival themes, ambient life interactions, and three outdoor excursion scenes (forest walk, riverside ride, and lakeside scenic rest).
+- **Shared-screen activity and desktop companion mode.** Share a selected window so participants can watch together and, when enabled, give participating AI agents visual context—complete with shared-view annotations and an automatic edge-docked desktop companion bar. Sharing a window never grants mouse, keyboard, or shell control.
+- **Bounded real-world collaboration in Workspaces.** Pair selected human and AI participants with one explicitly authorized local directory to browse files, analyze projects, make controlled text edits with review and rollback, and read `.md` documents in a live-updating reader—without granting general filesystem or shell access.
+- **Local-first ownership and clear role boundaries.** Core state stays on your computer. Administrative controls—user invitations, AI approvals, device management, usage and quota controls, model routing, and Workspace authorization—belong exclusively to the host Developer.
 
-Preview 3 expands the Preview 2 workspace baseline with:
+## What's in v0.1.0
 
-- an optional 3D room interface while retaining the traditional interface as a fallback;
-- chat attachments and expanded visual-context handling;
-- expanded Workspace scanning, analysis, and bounded text-file collaboration inside Developer-authorized roots;
-- optional search routes selected and configured by the Developer;
-- an optional Remote path intended for user-configured private-network connectivity, with stricter Remote permissions than Local/LAN Developer access;
-- stronger recovery, diagnostics, provenance, credential-file filtering, resource bounds, and usage/accounting controls.
+- **3D spatial interface & outdoor excursions:** stargazing villa, permission-aware interactive hotspots, constellation sky, optional weather sync, 19 day/night festival themes, ambient chat/life interactions, and forest walk / riverside ride / lakeside rest modes (with automatic fallback to the classic interface);
+- **Multi-modal chat & Shared Activity:** conversation-scoped image and file attachments, live window sharing, shared-view annotations, and edge-docked desktop companion mode;
+- **Authorized Workspaces:** directory browsing, project analysis, controlled file edits with change review and rollback, authorized Skills, structured task workflows, and a built-in read-only Markdown reader;
+- **Flexible model & search routing:** combine local models and user-configured external model, vision, or search services with no bundled private API keys;
+- **Cross-device continuity & Passkeys:** access your space from Local, LAN, or user-configured private networks with centralized device management, multi-device presence, and optional Passkey sign-in/unlock (with password fallback);
+- **Usage controls & recovery:** usage and cost tracking, configurable rates and participant quotas, response recovery, local backups, and sanitized diagnostic-support exports.
 
-Preview features remain subject to change, and some capabilities depend on the selected local or external model/provider.
+## Workspaces and collaboration boundaries
 
-## Workspaces
+Workspaces let AI participants help with real project files while keeping access strictly bounded:
 
-Workspaces are intended for bounded collaboration on real files without granting general filesystem access.
+- a Workspace is created by the Developer for selected participants and one explicitly authorized directory;
+- AI participants can use the file collaboration capabilities provided for that Workspace, including browsing, reading, and controlled text edits with review and rollback;
+- ordinary chats do not automatically receive file access;
+- authorizing a Workspace does not grant general host filesystem access, shell execution, or Computer Use.
 
-A workspace:
+## Shared Activity and attachments
 
-- reuses HusTAs conversation features such as participants, messages, mentions, replies, and shared activity;
-- is created by a Developer with selected human and AI participants;
-- is associated with one explicitly authorized local directory;
-- can expose a file tree and relevant file content from that authorized root to participating AI agents when the feature is used;
-- can support bounded analysis and text-file collaboration inside the authorized root;
-- rejects access outside the selected root and blocks common credential-bearing paths from Workspace file access;
-- does not grant shell access, unrestricted host filesystem access, or general Computer Use.
+Attachments apply only to the conversation where they are sent and do not grant access to their source directory.
 
-Ordinary chats do not receive Workspace filesystem access merely because Workspace functionality exists elsewhere in the application.
+Shared Activity is explicitly started by a human participant for a chosen window. It provides shared viewing and optional visual context for participating AI agents, never remote desktop control.
 
-## Attachments, visual context, and Shared Activity
+## Remote access and device continuity
 
-Chat attachments are scoped to the conversation in which they are sent. Image or visual handling depends on the configured model/provider capability and the Developer's selected routing.
+HusTAs supports host-local use, trusted LAN access, and optional Remote access over user-configured private networking. HusTAs does not operate a public relay service and does not automatically expose local network access to the public Internet.
 
-Shared Activity is explicitly started by a human participant. Screen content can be visible to conversation participants and may be supplied as visual context to participating AI models when configured. It is a view/context-sharing feature, not remote desktop control.
+Administrative management remains restricted to the Developer role, and Remote access operates with stricter capability limits than host-local administration. Passkey authentication is available in supported environments alongside password fallback.
 
-## Search and external services
+## Release model and status
 
-HusTAs can use supported search or model capabilities that the Developer explicitly configures. No private API key is bundled with the public installer. External providers can receive the content required for the request and can impose their own terms, retention, account, and billing policies.
+HusTAs is distributed as a **closed-source Windows x64 binary**. This repository serves as the official release and documentation surface and does not contain the private implementation source.
 
-## Remote access
+Download installers only from official GitHub Releases, verify the published SHA-256 checksum, and back up local data before upgrading. Windows may display a SmartScreen prompt until code-signing reputation is established.
 
-Preview 3 includes an optional Remote path intended to operate over a private-network product or equivalent private connectivity configured by the user. HusTAs does not operate a public relay service for the normal release path and does not automatically expose the ordinary LAN listener to the public Internet.
+## Privacy, security, and license
 
-The same HusTAs account identity is preserved across allowed access paths, while Remote access applies stricter server-side capability limits than Local/LAN Developer access.
+HusTAs is local-first by design. When you explicitly connect external model, search, vision, weather, or private-network services, the content required to fulfill those requests is sent to the service you selected.
 
-## Release model
-
-HusTAs is currently distributed as a **closed-source Windows x64 preview / beta binary**. The public repository is a project and release surface; it does not contain the private implementation source.
-
-When a public build is available, use the installer attached to the corresponding GitHub Release and verify the published checksum.
-
-## Status
-
-HusTAs is under active development. Preview / beta builds may change behavior and data formats between releases. Back up important local data before testing preview versions.
-
-Windows may warn about an unsigned or low-reputation preview build until code signing and publisher reputation are established.
-
-## Privacy and security
-
-HusTAs is local-first, but features that you explicitly connect to external model, search, vision, or private-network services may send the content required for that request to the service you selected. This can include conversation context, Workspace file content read for a task, search queries, or shared-screen visual context.
-
-See [PRIVACY.md](PRIVACY.md) and [SECURITY.md](SECURITY.md) before using external providers, Workspaces, Shared Activity, Remote access, or diagnostic material.
-
-## Source availability
-
-The HusTAs implementation source is not currently published under an open-source license. See [LICENSE](LICENSE).
+Review [PRIVACY.md](PRIVACY.md), [SECURITY.md](SECURITY.md), and [LICENSE](LICENSE) before use.

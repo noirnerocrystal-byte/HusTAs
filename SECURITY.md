@@ -1,66 +1,48 @@
 # Security
 
-HusTAs is a local-first desktop application that may optionally connect to user-selected external AI, search, vision, and private-network services.
+HusTAs is a local-first desktop application that can optionally connect to user-selected external AI, search, vision, weather, and private-network services.
 
 ## Safe use
 
-- Use releases obtained from the project's official distribution surface and verify the published checksum.
-- Do not expose the normal HusTAs LAN listener directly to the public Internet. Treat LAN/Remote access as access to a private application, not as a hardened public web service.
-- Treat local application data, credentials, logs, backups, Workspace metadata, and diagnostic bundles as sensitive. Do not post them publicly.
-- External providers have their own security, privacy, account, and billing policies. Only connect services you intend to use.
-- A compromised Windows account or host machine can compromise locally stored application data; HusTAs is not intended to provide a second security boundary against a fully compromised host.
+- Download releases only from the official HusTAs distribution surface and verify the published SHA-256 checksum.
+- Do not expose local network access directly to the public Internet. Treat LAN and Remote access as access to a private application, not a public web service.
+- Treat local application data, credentials, backups, and diagnostic bundles as sensitive and do not post them publicly.
+- Only connect external services and API keys that you intend to use.
+- HusTAs relies on the security of the underlying Windows host and user account; it cannot protect local data if the host operating system or user account is already compromised.
 
-## Workspace isolation
+## Workspace boundaries
 
-Workspace file access is scoped to the local directory explicitly selected by the Developer.
+Workspace file collaboration is scoped to the local directory explicitly authorized by the Developer:
 
-Security expectations include:
+- AI participants can only use the file collaboration capabilities granted to that authorized Workspace;
+- ordinary chats do not automatically receive Workspace file access;
+- invited ordinary users can collaborate within Workspaces they are invited to, without receiving Developer directory-authorization rights;
+- file changes made through Workspace collaboration support review and rollback;
+- deleting a Workspace in HusTAs does not delete the underlying files on disk;
+- Workspace access does not grant shell execution, unrestricted host filesystem access, or general Computer Use.
 
-- ordinary chats do not receive Workspace filesystem access;
-- joining a Workspace conversation does not automatically grant an ordinary User the Developer's host-file authorization;
-- common credential-bearing paths are excluded from Workspace file access;
-- access outside the selected root is rejected;
-- deleting a Workspace does not delete the host's actual files;
-- Workspace access does not imply shell access, unrestricted host filesystem access, or general Computer Use.
+Only authorize project directories that you intend to use for collaboration, and avoid authorizing directories that store sensitive credentials or private keys.
 
-A Workspace should be treated as permission to use the selected directory for that Workspace only, not as general permission to inspect the host filesystem.
+Workspace isolation is an application-level access-control boundary, not an operating-system security sandbox.
 
-Workspace isolation is an application-level access-control boundary. It is not an operating-system security sandbox and is not intended to protect data from a process or user account that already has broader access to the host system.
+## Roles and access paths
 
-## Application roles
+Administrative capabilities—including group management, user invitations, device revocation, quota configuration, and Workspace authorization—are restricted to the Developer role.
 
-Administrative functions are restricted to the Developer role.
+HusTAs distinguishes host-local administration, trusted-LAN access, and optional Remote access over user-configured private connectivity. Using an account over Remote access applies stricter capability limits than host-local Developer access.
 
-Developer-only capabilities include management of groups, Workspace authorization, and other instance-level configuration. Ordinary users can participate in conversations and Workspaces they have been invited to, subject to their actual permissions.
+Passkey sign-in and unlock are available in supported platform/browser environments with password fallback; Passkey synchronization does not by itself grant cross-device trust or elevate role permissions.
 
-Server-side authorization remains the enforcement boundary; hiding a control in the UI is not treated as sufficient authorization by itself.
+Network and firewall configuration outside HusTAs remains the host user's responsibility.
 
-## LAN and Remote access
+## Shared Activity and external connections
 
-HusTAs distinguishes host-local, trusted-LAN, and optional Remote access. Account identity and access path are separate facts: using the same account through Remote does not automatically grant the full capability set available to the host-local Developer.
+Shared Activity provides view and visual-context sharing only; it never grants AI participants mouse control, keyboard control, remote desktop control, or shell access.
 
-Remote access is intended to operate over user-configured private connectivity. HusTAs does not automatically expose the ordinary LAN listener to the public Internet and does not require a HusTAs-operated public relay service for the normal release path.
+No external provider or search API key is bundled with the installer. Configured model and search connections are validated when used.
 
-Network configuration outside HusTAs remains the user's responsibility. Use appropriate private-network policy and host/firewall controls for the environment in which HusTAs runs.
+## Diagnostics and reporting
 
-## Shared-screen activity
+Sanitized diagnostic exports are intended to reduce sensitive content for troubleshooting, but cannot guarantee removal of all personal information. Review any diagnostic bundle before sharing it.
 
-Shared-screen activity is view/context sharing, not Computer Use.
-
-HusTAs does not grant AI participants mouse control, keyboard control, remote desktop control, shell access, or automatic interaction with the user's computer through Shared Activity.
-
-## External model and search connections
-
-Model, search, and provider connections are validated when used. Restored or imported identifiers do not mean that an external connection is already authenticated or verified.
-
-No provider/search API key is embedded in the public installer.
-
-## Diagnostics
-
-Diagnostic material can contain sensitive information. A diagnostic-support export is intended to reduce sensitive content, but sanitization cannot guarantee removal of every item of personal information. Review diagnostic material before sharing it.
-
-## Reporting a security issue
-
-Do not publish credentials, private user data, local-file contents, or actionable exploit details in a public issue.
-
-If no private reporting channel is listed for the current release, open only a minimal public issue stating that you need a private security contact, without including exploit details.
+Do not post credentials, private data, or actionable exploit details in a public issue. If you need to report a security issue, open a minimal issue requesting a private contact channel without disclosing exploit details.

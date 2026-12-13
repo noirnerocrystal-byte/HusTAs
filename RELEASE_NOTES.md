@@ -1,65 +1,54 @@
-# HusTAs v0.1.0-preview.3
+# HusTAs v0.1.0
 
-Third HusTAs Windows x64 preview / beta iteration.
+First official Windows x64 release of the HusTAs 0.1 series.
 
-Preview 3 extends the existing persistent multi-agent chat and bounded Workspace baseline with a spatial interface, attachments, expanded authorized Workspace collaboration, optional search routes, stronger recovery/diagnostics, and an optional private-network Remote path.
+HusTAs v0.1.0 unites **persistent AI identities**, a **social multi-agent runtime**, and **bounded real-world collaboration** in a local-first Windows desktop application—combining an interactive 3D villa and outdoor excursion scenes, multi-modal attachments, desktop companion screen-sharing, authorized Workspace collaboration with change rollback, and cross-device access with Passkeys.
 
-## What's new
+## Highlights
 
-### Optional 3D room interface
+### 3D spatial room and outdoor excursion scenes
 
-Preview 3 includes an optional 3D room interaction surface. The traditional interface remains available as a fallback so core chat, settings, and collaboration are not intended to depend on advanced rendering support.
+Alongside the classic interface fallback, v0.1.0 introduces a spatial 3D environment:
 
-### Attachments and visual context
+- **Stargazing villa:** permission-aware interactive hotspots, architectural walnut furniture and collectibles, and mobile single-finger look-around;
+- **Dynamic sky, weather, and 19 festival themes:** day/night lighting, constellation star map, optional real-world weather sync, and seasonal/festival atmosphere;
+- **Outdoor excursion modes:** forest walk, riverside ride, and lakeside scenic rest scenes with synchronized time and weather;
+- **Ambient life & chat interactions:** distinct chat-bubble colors, playful bubble and avatar interactions, seasonal/weather input effects, coffee brewing, incense lighting, and tactile furniture interactions.
 
-Chat attachments can be sent within conversation scope. Image and other visual handling depends on the configured model/provider capability and the Developer's routing choices.
+### Multi-modal attachments, Shared Activity, and desktop companion mode
 
-Attachment access does not grant access to the file's original directory. Shared-screen activity remains explicitly user-initiated and does not grant remote input or general Computer Use authority.
+Send images and file attachments within conversation scope without granting access to the file's source directory.
 
-### Expanded Workspaces
+When sharing a selected window in Shared Activity, participants can watch together, use lightweight shared-view annotations in ordinary chats, and switch automatically into an edge-docked desktop companion bar. Shared Activity provides visual context only and never grants mouse, keyboard, shell, or Computer Use control.
 
-Developers can create Workspaces with selected human and AI participants and an explicitly authorized local directory.
+### Authorized Workspaces and structured collaboration
 
-Preview 3 expands Workspace capabilities to include scanning, file-tree navigation, bounded analysis, and text-file collaboration inside the authorized root. Workspace access remains intentionally bounded:
+Developers can pair selected human and AI participants with an explicitly authorized local directory:
 
-- ordinary chats do not inherit Workspace filesystem authority;
-- invited ordinary members do not inherit the Developer's host-file authorization merely by joining a Workspace conversation;
-- paths outside the authorized root are rejected;
-- common credential-bearing paths are excluded from Workspace file access;
-- Workspace access does not add shell access, unrestricted filesystem access, or general Computer Use.
+- browse project files, run bounded analysis, and perform controlled text-file edits;
+- use authorized Skills and structured task confirmation/review workflows for ongoing work;
+- review and roll back controlled file changes;
+- view `.md` files in a built-in read-only Markdown reader that stays in sync with external edits.
 
-### Search routing
+Workspace file access remains restricted to the authorized directory and never grants general host filesystem access, shell execution, or Computer Use.
 
-The Developer can configure supported search paths and provider capabilities. No search-provider key is bundled with HusTAs. External search can involve third-party network use and charges according to the service selected and configured by the user.
+### Model, vision, and search routing
 
-### Optional Remote path
+Combine local models with user-configured external language, vision, or search providers. No private API keys are bundled with the installer; external requests and billing follow the services you choose to configure.
 
-Preview 3 adds an optional Remote path intended for user-configured private-network connectivity. The same account identity is preserved, but Remote access applies stricter server-side capability limits than Local/LAN Developer access.
+### Cross-device continuity, device management, and Passkeys
 
-HusTAs does not automatically expose the ordinary LAN listener to the public Internet and does not require a HusTAs-operated public relay service for the normal release path.
+Use HusTAs locally, across a trusted LAN, or over user-configured private networking for Remote access. Developers can manage and revoke authorized devices from a centralized view, and supported environments offer Passkey sign-in and unlock with password fallback. Remote access operates under stricter capability limits than host-local administration.
 
-### Permissions and usage controls
+### Usage controls, backups, and diagnostics
 
-Developer-only management remains separated from ordinary-user participation. Preview 3 adds further resource, concurrency, and provider-scoped usage controls intended to keep ordinary-user activity bounded without turning public group participation into a separate administrative role.
-
-### Recovery and diagnostics
-
-Preview 3 improves interrupted-generation recovery, tool-loop finalization, runtime diagnostics, and diagnostic-support export.
-
-Diagnostic material can contain sensitive information. The product can produce a sanitized support-oriented copy, but sanitization cannot guarantee removal of every item of personal information. Review any diagnostic material before sharing it.
-
-### Compatibility and continuity
-
-Preview 3 continues compatibility work around model/provider configuration, conversation continuity, mentions/replies, mobile presentation, and multi-agent context. Preview software may still change behavior and data formats between releases.
+Track usage and costs with configurable rates and participant quotas, create and restore local backups, recover interrupted responses, and export sanitized diagnostic bundles for troubleshooting.
 
 ## Before installing
 
-- Treat this as preview / beta software and back up important local data.
-- Use Windows x64 and download binaries only from the official HusTAs release surface.
-- Verify the checksum published with the installer.
-- Windows may warn about an unsigned or low-reputation preview build until code signing and publisher reputation are established.
-- Review `PRIVACY.md` before enabling external model, search, vision, Workspace-file, Remote, or shared-screen features.
-- Review `SECURITY.md` before granting local-directory access or enabling LAN/Remote connectivity.
-- No private API key, personal HusTAs database, model weight, or local model installation is bundled with the installer.
-
-The public repository does not include the private HusTAs implementation source.
+- Back up important local data before installing or upgrading.
+- Use Windows x64 and download binaries only from the official HusTAs GitHub Release page.
+- Verify the published `HusTAs-Setup-x64.exe.sha256` checksum.
+- Windows may warn about an unsigned installer until code signing and publisher reputation are established.
+- Review `PRIVACY.md` and `SECURITY.md` before enabling external services, Workspaces, Shared Activity, or Remote access.
+- No private API key, personal database, or local model weight is bundled with the installer.
